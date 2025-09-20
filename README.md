@@ -83,15 +83,39 @@ To run this example, you must have `npm` installed.
 # Follow-Up Questions
 
   1. Describe which task you found most difficult in the implementation, and why.
+  - The most difficult task was implementing the nested component structure for reports and detail numbers, especially ensuring that clicking a user shows their reports and clicking a report shows sorted detail numbers. This was challenging because it required careful state management to track which user and report are selected, while keeping the UI responsive and consistent. Additionally, sorting the detail numbers in ascending order while handling possible floating numbers required extra attention to avoid rendering issues.
 
   2. If there were no time restrictions for this exercise, what improvements would you make in the following areas:
       - Implementation
-       
+        Implement server-side pagination and filtering to handle large datasets efficiently.
+        Add type safety and API error handling with better feedback for failed requests.
+        Make the component fully reusable by abstracting tables into smaller components.
+
       - User Experience
+        Add loading states while fetching users, reports, or detail numbers.
+        Provide inline search with debounce so users can filter dynamically as they type.
+        Allow sorting on multiple columns (e.g., both name and number of reports).
+        Add highlighting for search results to improve clarity.
        
       - Performance
+        Implement virtualization (e.g., react-window) for tables to handle thousands or millions of rows efficiently.
+        Cache API responses to reduce repeated network requests.
+        Use memoization (React.memo or useMemo) for computed values like sorted users and detail numbers.
 
   3. How would you structure your implementation differently if there were 100, 1000, 1M users? What if there were 1M reports? What if there were 1M detail numbers per report?
+
+      Scenario: 100 / 1,000 / 1M users:
+      Use server-side pagination and fetch only a limited set of users at a time.
+      Keep the client-side table lightweight and avoid rendering all rows simultaneously.
+
+      Scenario: 1M reports per user:
+      Load reports on demand, only when a user clicks a row.
+      Implement lazy loading with infinite scroll for the report table.
+
+      Scenario: 1M detail numbers per report:
+      Sort and display detail numbers on the server to avoid heavy client computations.
+      Render using virtualized lists to ensure smooth scrolling and minimal memory usage.
+      Consider summarizing or grouping numbers when displaying such huge datasets to improve readability.
 
 # Evaluation Criteria
 
